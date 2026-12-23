@@ -4,7 +4,8 @@
   "description": "Votações e modelos de votação rápida para Foundry VTT.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14"
+    "minimum": "14",
+    "verified": "14.371"
   },
   "esmodules": [
     "scripts/main.mjs"
