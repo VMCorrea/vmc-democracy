@@ -2,7 +2,7 @@
   "id": "vmc-democracy",
   "title": "VMC Democracy",
   "description": "Votações e modelos de votação rápida para Foundry VTT.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
@@ -32,5 +32,5 @@
   ],
   "url": "https://github.com/VMCorrea/vmc-democracy",
   "manifest": "https://github.com/VMCorrea/vmc-democracy/releases/latest/download/module.json",
-  "download": "https://github.com/VMCorrea/vmc-democracy/releases/download/v1.0.0/vmc-democracy.zip"
+  "download": "https://github.com/VMCorrea/vmc-democracy/releases/download/v1.0.1/vmc-democracy.zip"
 }
