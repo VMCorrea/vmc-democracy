@@ -1,0 +1,48 @@
+name: Publicar módulo
+on:
+  push:
+    branches: [main]
+    paths: [module.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Testar regras e janelas
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dom" --ignore-scripts --no-audit --no-fund jsdom@22.1.0
+          node tests/poll.test.mjs
+          VMC_JSDOM="$RUNNER_TEMP/dom/node_modules/jsdom/lib/api.js" node tests/flow.test.mjs
+      - name: Validar manifesto e empacotar
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import m from "./module.json" with {type:"json"};
+          const base = "https://github.com/" + process.env.GITHUB_REPOSITORY;
+          assert.equal(m.id, "vmc-democracy");
+          assert.match(m.version, /^\d+\.\d+\.\d+$/);
+          assert.equal(m.url, base);
+          assert.equal(m.manifest, base + "/releases/latest/download/module.json");
+          assert.equal(m.download, base + "/releases/download/v" + m.version + "/vmc-democracy.zip");
+          JS
+          git archive --format=zip -o vmc-democracy.zip HEAD module.json scripts styles lang
+          python3 -m zipfile -t vmc-democracy.zip
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(node -p "require('./module.json').version")"
+          gh release create "$tag" module.json vmc-democracy.zip --target "$GITHUB_SHA" --title "VMC Democracy $tag" --generate-notes
