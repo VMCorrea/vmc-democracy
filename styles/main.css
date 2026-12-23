@@ -1,0 +1,16 @@
+.vmc-democracy .window-content { overflow-y: auto; max-height: 78vh; }
+.vmc-democracy .vd-stack { display: flex; flex-direction: column; gap: 9px; overflow-wrap: anywhere; }
+.vmc-democracy [hidden] { display: none; }
+.vmc-democracy .vd-row, .vmc-democracy .vd-check { display: flex; align-items: center; gap: 6px; }
+.vmc-democracy .vd-row > button { flex: 1; }
+.vmc-democracy .vd-row > button:has(i) { flex: 0 0 32px; }
+.vmc-democracy .vd-fill { flex: 1; min-width: 0; }
+.vmc-democracy .vd-stack > label:not(.vd-row,.vd-check) { display: grid; gap: 4px; }
+.vmc-democracy .vd-choice > i { cursor: grab; }
+.vmc-democracy label.vd-row { cursor: pointer; padding: 6px; border: 1px solid var(--color-border-light-2); border-radius: 4px; }
+.vmc-democracy label.vd-row:has(:checked) { border-color: var(--color-warm-1); }
+.vmc-democracy img, .vd-card img { width: 42px; height: 42px; object-fit: contain; vertical-align: middle; margin-right: 5px; }
+.vd-card, .vd-result { overflow-wrap: anywhere; }
+.vd-result strong, [data-vd-time] { float: right; }
+.vd-track { clear: both; height: 6px; margin: 5px 0; background: #8884; border-radius: 4px; overflow: hidden; }
+.vd-track > div { background: var(--color-warm-1, #cf6434); height: 100%; }
